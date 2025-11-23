@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-banner text-center text-white py-5">
+    <div class="container">
+        <h1 class="fw-bold display-5">Breaking News & Fresh Stories</h1>
+        <p class="lead">Stay updated with the latest verified articles and insights</p>
+        <a href="/review/" class="btn btn-light mt-3 fw-bold">View Editor's Picks</a>
+    </div>
+</section>
+
+<!-- Article Section -->
+<div class="container mt-5">
+    <h2 class="mb-4 fw-bold text-center text-uppercase">Latest Approved Articles</h2>
+
+    {% if articles %}
+        <div class="row">
+            {% for article in articles %}
+            <div class="col-md-4 mb-4">
+                <div class="article-card p-3 h-100">
+                    <h4 class="fw-bold"><a href="{% url 'article_detail' article.id %}" class="text-decoration-none text-dark">{{ article.title }}</a></h4>
+                    <p class="text-muted mb-1"><strong>Author:</strong> {{ article.author.username }}</p>
+                    <p class="small">{{ article.summary|truncatewords:20 }}</p>
+                    <a href="{% url 'article_detail' article.id %}" class="btn-red mt-auto">Read More</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">No articles available yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

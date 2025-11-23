@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Review Header -->
+<section class="hero-banner text-center text-white py-5">
+  <div class="container">
+    <h1 class="fw-bold">Review Pending Articles</h1>
+    <p class="lead">Moderate, approve, or reject articles before they go public</p>
+  </div>
+</section>
+
+<div class="container mt-5">
+  {% if articles %}
+    <div class="row">
+      {% for article in articles %}
+      <div class="col-md-6 mb-4">
+        <div class="article-card p-3">
+          <h4 class="fw-bold">{{ article.title }}</h4>
+          <p class="text-muted mb-2">
+            <strong>Author:</strong> {{ article.author.username }}
+          </p>
+          <p>{{ article.summary|truncatewords:25 }}</p>
+          <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'article_detail' article.id %}" class="btn-red">View</a>
+            <div>
+              <a href="#" class="btn btn-success btn-sm">Approve</a>
+              <a href="#" class="btn btn-danger btn-sm">Reject</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center">No articles awaiting review.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
